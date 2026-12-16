@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data: blob:; font-src 'self' file:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>EP Signage Studio</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./app/style.css">
+  <script src="./app/vendor/qrcode.js" defer></script>
+  <script src="./app/template.js" defer></script>
+  <script src="./app/catalog.js" defer></script>
+  <script src="./app/local.js" defer></script>
+  <script src="./app/library.js" defer></script>
+  <script src="./app/app.js" defer></script>
+</head>
+<body>
+  <div id="splash" class="splash" role="status" aria-label="Loading EP Signage Studio">
+    <div><img src="./app/kiwi-mark.svg" alt=""><span>EP Signage Studio</span></div>
+  </div>
+  <aside class="sidebar">
+    <div class="kiwi-brand"><img src="./app/kiwi-mark.svg" alt=""><span>Wiki kiwi's</span></div>
+    <a class="brand" href="./index.html">EP Signage Studio</a>
+    <div class="project-tabs" role="tablist" aria-label="Projects">
+      <button data-project="brux" role="tab" aria-selected="true">Brux</button>
+      <button data-project="lux" role="tab" aria-selected="false">Lux</button>
+    </div>
+    <div class="nav-heading"><span>SLIDES</span><span id="slide-count"></span></div>
+    <nav id="slides" aria-label="Slides"></nav>
+    <button id="shared" class="shared-button" hidden>Shared content</button>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <div id="project-name" class="breadcrumb">Brux</div>
+      <div class="top-actions">
+        <span id="save-status" role="status">Loading</span>
+        <button id="open-library" class="button secondary" type="button">Course library</button>
+        <button id="open-project" class="button secondary">Open project</button>
+        <input id="project-file" type="file" accept=".json" hidden>
+        <button type="button" class="button secondary" data-export="brux">Export Brux</button>
+        <button type="button" class="button secondary" data-export="lux">Export Lux</button>
+        <button id="save" class="button primary" disabled>Save project</button>
+      </div>
+    </header>
+    <main>
+      <div class="page-heading"><h1 id="page-title">EP Signage Studio</h1><p id="page-description"></p></div>
+      <div id="error" class="alert error" role="alert" hidden></div>
+      <div id="notice" class="alert notice" role="status" hidden></div>
+      <div class="editor-grid">
+        <section class="preview-panel">
+          <div class="panel-heading"><div>Preview</div><button id="refresh" class="text-button">Refresh</button></div>
+          <div id="preview" class="preview"><div class="preview-placeholder">Loading</div></div>
+          <div class="preview-footer"><span id="preview-label"></span></div>
+        </section>
+        <section class="content-panel">
+          <div id="tabs" class="tabs" role="tablist" aria-label="Content"></div>
+          <div id="content-toolbar" class="content-toolbar"><input id="search" type="search" placeholder="Search" aria-label="Search text"></div>
+          <div id="fields" class="fields"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <dialog id="library-dialog" class="library-dialog">
+    <div class="library-header">
+      <h2>Course library</h2>
+      <button id="library-close" class="button secondary" type="button">Close</button>
+    </div>
+    <div class="library-actions">
+      <input id="library-search" type="search" placeholder="Search courses" aria-label="Search courses">
+      <button id="library-add" class="button secondary" type="button">Add course</button>
+      <button id="library-save" class="button primary" type="button">Save library</button>
+    </div>
+    <div id="library-status" class="library-status" role="status"></div>
+    <div class="library-grid">
+      <div id="library-list" class="library-list"></div>
+      <div id="library-editor" class="library-editor"></div>
+    </div>
+  </dialog>
+  <div id="busy" class="busy" hidden role="status"><div class="busy-card"><strong id="busy-label">Saving</strong></div></div>
+  <noscript>Enable JavaScript and reopen this file in Edge or Chrome.</noscript>
+</body>
+</html>
