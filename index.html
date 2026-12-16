@@ -16,10 +16,17 @@
   <script src="./app/app.js" defer></script>
 </head>
 <body>
-  <div id="splash" class="splash" role="status" aria-label="Loading EP Signage Studio">
+  <form id="entry" class="entry" aria-label="Enter EP Signage Studio">
+    <div>
+      <label class="sr-only" for="entry-code">Enter code</label>
+      <input id="entry-code" type="password" placeholder="Enter code" autocomplete="off" autofocus aria-describedby="entry-error">
+      <p id="entry-error" role="alert" hidden>Incorrect code. Try again.</p>
+    </div>
+  </form>
+  <div id="splash" class="splash" role="status" aria-label="Loading EP Signage Studio" hidden>
     <div><img src="./app/kiwi-mark.svg" alt=""><span>EP Signage Studio</span></div>
   </div>
-  <aside class="sidebar">
+  <aside class="sidebar" inert>
     <div class="kiwi-brand"><img src="./app/kiwi-mark.svg" alt=""><span>Wiki kiwi's</span></div>
     <a class="brand" href="./index.html">EP Signage Studio</a>
     <div class="project-tabs" role="tablist" aria-label="Projects">
@@ -30,7 +37,7 @@
     <nav id="slides" aria-label="Slides"></nav>
     <button id="shared" class="shared-button" hidden>Shared content</button>
   </aside>
-  <div class="main">
+  <div class="main" inert>
     <header class="topbar">
       <div id="project-name" class="breadcrumb">Brux</div>
       <div class="top-actions">

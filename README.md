@@ -4,6 +4,9 @@ A browser-based editor for the Brux and Lux signage presentations. Open
 `index.html` in a current version of Edge or Chrome, or use the published
 GitHub Pages site. No server or build step is required.
 
+The entry screen is visual only, not an authentication or security feature.
+The code and all bundled content are public.
+
 Choose a project, edit its slides and use **Export Brux** or **Export Lux** to
 download the PowerPoint presentation. Use **Save project** to download a JSON
 backup of project edits; use **Open project** to restore it.

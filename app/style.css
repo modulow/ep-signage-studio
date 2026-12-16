@@ -22,6 +22,12 @@ button:disabled { opacity: .4; cursor: default; }
 a { color: inherit; text-decoration: none; }
 a:hover { text-decoration: underline; }
 [hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.entry { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; padding: 24px; background: var(--surface); }
+.entry > div { width: min(100%, 560px); text-align: center; }
+.entry input { width: 100%; padding: 12px 0; border: 0; border-bottom: 1px solid var(--border); background: transparent; color: #fff; font-size: clamp(32px, 6vw, 64px); text-align: center; outline-offset: 8px; }
+.entry input::placeholder { color: #888; opacity: 1; }
+.entry p { margin: 20px 0 0; color: #ffaaa5; font-size: 14px; }
 
 .sidebar {
   width: 240px;

@@ -813,8 +813,21 @@ window.addEventListener('beforeunload', (event) => {
 });
 
 qrcode.stringToBytes = (text) => Array.from(new TextEncoder().encode(text));
-const splashDelay = new Promise((resolve) => setTimeout(resolve, 3000));
-run('Loading', async () => {
-  try { await Promise.all([Studio.ready, CourseLibrary.ready]); await Promise.all([loadProject('brux'), splashDelay]); }
-  finally { await splashDelay; $('#splash').hidden = true; }
+$('#entry').addEventListener('submit', (event) => {
+  event.preventDefault();
+  const input = $('#entry-code');
+  if (input.value !== 's1gn4g3!') {
+    input.value = '';
+    $('#entry-error').hidden = false;
+    input.focus();
+    return;
+  }
+  input.value = '';
+  $('#entry').hidden = true;
+  $('#splash').hidden = false;
+  const splashDelay = new Promise((resolve) => setTimeout(resolve, 3000));
+  run('Loading', async () => {
+    try { await Promise.all([Studio.ready, CourseLibrary.ready]); await Promise.all([loadProject('brux'), splashDelay]); }
+    finally { await splashDelay; $('#splash').hidden = true; }
+  });
 });
